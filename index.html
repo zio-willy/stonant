@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050711">
+<meta name="description" content="STONANT Music Label — discover distinctive artists and new sounds.">
+<title>STONANT — Music Label</title>
+<style>
+:root{color-scheme:dark;--ink:#f7f8ff;--muted:#b0b8d0;--pink:#ed36d2;--blue:#36caff}
+*{box-sizing:border-box}
+html{min-height:100%;background:#050711}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#050711 url("assets/music-circuit-pattern.svg") center/cover fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,rgba(27,35,110,.25),transparent 65%),linear-gradient(90deg,rgba(5,7,17,.14),rgba(5,7,17,.34) 50%,rgba(5,7,17,.14))}
+header,main,footer{position:relative;z-index:1}
+header{height:82px;display:flex;align-items:center;justify-content:space-between;width:min(1180px,calc(100% - 56px));margin:auto;border-bottom:1px solid rgba(185,202,255,.18)}
+.header-right{display:flex;align-items:center;gap:26px}.nav-contact{color:#c3cbe3;text-decoration:none;font-size:10px;font-weight:750;letter-spacing:.18em;text-transform:uppercase;transition:color .2s}.nav-contact:hover{color:#65d8ff}
+.wordmark{font-size:13px;font-weight:800;letter-spacing:.25em;color:#e8edff}
+.wordmark span{color:#8f9bb9;font-weight:500;letter-spacing:.16em;margin-left:8px}
+.header-note{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#9aa6c4}
+main{width:min(1180px,calc(100% - 56px));min-height:calc(100vh - 150px);margin:auto;display:grid;grid-template-columns:minmax(0,.82fr) minmax(390px,1.18fr);align-items:center;gap:clamp(38px,7vw,110px);padding:56px 0 68px}
+.visual{position:relative;display:flex;justify-content:center;align-items:center;min-width:0}
+.visual:before{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:rgba(48,80,255,.19);filter:blur(75px)}
+.logo{position:relative;display:block;width:min(100%,390px);height:auto;object-fit:contain;filter:drop-shadow(0 12px 34px rgba(0,0,0,.4))}
+.copy{max-width:570px}
+.kicker{display:flex;align-items:center;gap:12px;color:#c0c9e8;font-size:10px;font-weight:750;letter-spacing:.32em;text-transform:uppercase}
+.kicker:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--pink),var(--blue))}
+h1{font-size:clamp(42px,5.1vw,68px);line-height:1.02;letter-spacing:-.055em;font-weight:720;margin:24px 0 22px}
+h1 em{font-style:normal;background:linear-gradient(100deg,#f36cde 0%,#a7a5ff 48%,#55d8ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{font-size:16px;line-height:1.85;color:var(--muted);max-width:470px;margin:0 0 32px}
+.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:54px;padding:0 25px;border:1px solid rgba(255,255,255,.25);border-radius:4px;background:linear-gradient(105deg,#bd24bd,#584fe4 58%,#168fc7);color:white;text-decoration:none;font-size:10px;font-weight:850;letter-spacing:.2em;box-shadow:0 10px 35px rgba(68,65,215,.3);transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(62,157,255,.4)}
+.cta svg{width:15px;height:15px}
+.micro{font-size:10px;line-height:1.6;letter-spacing:.13em;text-transform:uppercase;color:#a0abc7}
+#contact{position:relative;z-index:1;width:min(900px,calc(100% - 56px));margin:0 auto 88px;padding:58px clamp(22px,5vw,64px);border:1px solid rgba(158,180,255,.2);background:linear-gradient(135deg,rgba(13,19,43,.9),rgba(8,12,28,.84));box-shadow:0 24px 80px rgba(0,0,0,.24);scroll-margin-top:30px}
+.contact-heading{text-align:center;margin:0 auto 34px;max-width:620px}.contact-heading .kicker{justify-content:center}.contact-heading h2{font-size:clamp(32px,4vw,46px);letter-spacing:-.045em;margin:17px 0 12px}.contact-heading h2 em{font-style:normal;background:linear-gradient(100deg,#f36cde,#a7a5ff 48%,#55d8ff);-webkit-background-clip:text;background-clip:text;color:transparent}.contact-heading p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}.field{display:flex;flex-direction:column;gap:9px}.field.full{grid-column:1/-1}.field label{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#dce3fa}.field input,.field select,.field textarea{width:100%;border:1px solid rgba(170,190,255,.22);border-radius:3px;background:rgba(4,8,21,.72);padding:14px 15px;color:#f7f8ff;font:inherit;font-size:14px;outline:none;transition:border-color .2s,box-shadow .2s}.field input::placeholder,.field textarea::placeholder{color:#78839f}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6aafff;box-shadow:0 0 0 3px rgba(74,145,255,.12)}.field select{color:#c4cce1}.field textarea{min-height:145px;resize:vertical;line-height:1.6}.privacy-check{grid-column:1/-1;display:flex;align-items:flex-start;gap:11px;color:#aab4cf;font-size:12px;line-height:1.65}.privacy-check input{margin-top:3px;accent-color:#9c4de5}.privacy-check a{color:#a9caff}.form-bottom{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.form-bottom .cta{cursor:pointer}.form-bottom .cta:disabled{opacity:.55;cursor:wait;transform:none}.form-status{font-size:12px;color:#aebbd8;line-height:1.5}.form-status.error{color:#ff9da9}.form-status.success{color:#8ce7c1}.hp-field{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+footer{width:min(1180px,calc(100% - 56px));margin:0 auto;padding:18px 0 26px;border-top:1px solid rgba(185,202,255,.18);display:flex;justify-content:space-between;gap:20px;color:#8b96b1;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+@media(max-width:800px){header{height:68px}.header-note{font-size:8px}.header-right{gap:12px}.nav-contact{font-size:9px}main{grid-template-columns:1fr;gap:12px;padding:30px 0 44px;text-align:center}.visual{grid-row:1}.logo{width:min(62%,270px)}.copy{margin:auto}.kicker{justify-content:center}h1{font-size:clamp(38px,10vw,58px);margin:18px 0}.intro{margin:0 auto 26px}.actions{justify-content:center}#contact{margin-bottom:56px;padding:42px 22px}.contact-form{grid-template-columns:1fr}.field.full,.privacy-check,.form-bottom{grid-column:1}footer{flex-direction:column;text-align:center;align-items:center}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wordmark">STONANT <span>/ MUSIC LABEL</span></div><div class="header-right"><a class="nav-contact" href="#contact">Contact</a><div class="header-note">Independent sound · Worldwide</div></div></header>
+<main>
+  <div class="visual"><img class="logo" src="assets/stonant-logo-transparent.png" alt="STONANT Music Label"></div>
+  <section class="copy">
+    <div class="kicker">Independent music label</div>
+    <h1>Discover the sound.<br><em>Feel what’s next.</em></h1>
+    <p class="intro">A home for distinctive artists, fresh sounds and music without borders. Step into the STONANT universe and discover what’s next.</p>
+    <div class="actions">
+      <a class="cta" href="https://hyperfollow.com/stonant" target="_blank" rel="noopener noreferrer">DISCOVER OUR MUSIC
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <span class="micro">New voices.<br>New directions.</span>
+    </div>
+  </section>
+</main>
+<section id="contact" aria-labelledby="contact-title">
+  <div class="contact-heading">
+    <div class="kicker">Connect with STONANT</div>
+    <h2 id="contact-title">Let’s make <em>some noise.</em></h2>
+    <p>Have a question, a project or a sound worth sharing? Send us a message. We’d love to hear from you.</p>
+  </div>
+  <form class="contact-form" id="contact-form">
+    <div class="field">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" placeholder="Name and surname" maxlength="100" required>
+    </div>
+    <div class="field">
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+    </div>
+    <div class="field full">
+      <label for="topic">What are you contacting us about?</label>
+      <select id="topic" name="topic" required>
+        <option value="" selected disabled>Select a topic</option>
+        <option>Artist &amp; Demo Submissions</option>
+        <option>Business &amp; Partnerships</option>
+        <option>General Enquiries</option>
+      </select>
+    </div>
+    <div class="field full">
+      <label for="message">Your message</label>
+      <textarea id="message" name="message" placeholder="Tell us what’s on your mind..." maxlength="5000" required></textarea>
+    </div>
+    <div class="hp-field" aria-hidden="true">
+      <label for="website">Leave this field empty</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <label class="privacy-check">
+      <input type="checkbox" name="privacy" required>
+      <span>I agree that STONANT may use the information I provide solely to respond to this request.</span>
+    </label>
+    <div class="form-bottom">
+      <button class="cta" id="submit-button" type="submit">SEND MESSAGE
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="form-status" id="form-status" role="status" aria-live="polite">Your email address is never displayed on this website.</span>
+    </div>
+  </form>
+</section>
+<footer><span>© STONANT MUSIC LABEL</span><span>Music has no borders</span></footer>
+<script>
+(() => {
+  const form = document.getElementById('contact-form');
+  const button = document.getElementById('submit-button');
+  const status = document.getElementById('form-status');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    button.disabled = true;
+    status.className = 'form-status';
+    status.textContent = 'Sending your message…';
+    const data = Object.fromEntries(new FormData(form).entries());
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'We could not send your message. Please try again later.');
+      form.reset();
+      status.className = 'form-status success';
+      status.textContent = 'Thank you. Your message has been sent successfully.';
+    } catch (error) {
+      status.className = 'form-status error';
+      status.textContent = error.message || 'Something went wrong. Please try again later.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
