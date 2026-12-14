@@ -39,24 +39,49 @@ h1 em{font-style:normal;background:linear-gradient(100deg,#f36cde 0%,#a7a5ff 48%
 footer{width:min(1180px,calc(100% - 56px));margin:0 auto;padding:18px 0 26px;border-top:1px solid rgba(185,202,255,.18);display:flex;justify-content:space-between;gap:20px;color:#8b96b1;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
 @media(max-width:800px){header{height:68px}.header-note{font-size:8px}.header-right{gap:12px}.nav-contact{font-size:9px}main{grid-template-columns:1fr;gap:12px;padding:30px 0 44px;text-align:center}.visual{grid-row:1}.logo{width:min(62%,270px)}.copy{margin:auto}.kicker{justify-content:center}h1{font-size:clamp(38px,10vw,58px);margin:18px 0}.intro{margin:0 auto 26px}.actions{justify-content:center}#contact{margin-bottom:56px;padding:42px 22px}.contact-form{grid-template-columns:1fr}.field.full,.privacy-check,.form-bottom{grid-column:1}footer{flex-direction:column;text-align:center;align-items:center}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
-<body>
-<header><div class="wordmark">STONANT <span>/ MUSIC LABEL</span></div><div class="header-right"><a class="nav-contact" href="#contact">Contact</a><div class="header-note">Independent sound · Worldwide</div></div></header>
-<main>
-  <div class="visual"><img class="logo" src="assets/stonant-logo-transparent.png" alt="STONANT Music Label"></div>
-  <section class="copy">
-    <div class="kicker">Independent music label</div>
-    <h1>Discover the sound.<br><em>Feel what’s next.</em></h1>
-    <p class="intro">A home for distinctive artists, fresh sounds and music without borders. Step into the STONANT universe and discover what’s next.</p>
-    <div class="actions">
-      <a class="cta" href="https://hyperfollow.com/stonant" target="_blank" rel="noopener noreferrer">DISCOVER OUR MUSIC
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </a>
-      <span class="micro">New voices.<br>New directions.</span>
-    </div>
-  </section>
-</main>
+
+#label{position:relative;text-align:center;margin:auto;width:min(92%,1480px);padding:3vh 0 7vh}
+#label a,footer a{color:white;text-decoration:none}
+#label .logoMark{width:clamp(125px,20vh,218px);display:block;margin:auto}
+#label h1{font:800 clamp(30px,4vw,70px)/1.07 system-ui;letter-spacing:-.055em;margin:12px auto 5vh}
+#label em{font-style:normal;background:linear-gradient(110deg,#5deaff,#ac8aff,#ff59cc);background-clip:text;color:transparent}
+#artists{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.3vw,24px)}
+.record{display:flex;flex-direction:column;justify-content:end;align-items:start;position:relative;isolation:isolate;overflow:hidden;border-radius:16px;aspect-ratio: .635;background:#100b27;padding:9%;text-align:left;transition:.3s}
+.record img,.record:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:.55s}
+.record:after{content:"";z-index:-1;background:linear-gradient(transparent 38%,#07042188 61%,#07041b 99%);border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff38}
+.record strong{font:850 clamp(18px,2.1vw,36px)/1 system-ui;letter-spacing:-.04em;text-transform:uppercase}
+.record small{margin-top:15px;color:var(--tone);font:bold clamp(10px,.8vw,14px) system-ui;letter-spacing:.08em;text-transform:uppercase}
+.record:is(:hover,:focus-visible){box-shadow:0 0 25px color-mix(in srgb,var(--tone) 38%,transparent);transform:translateY(-5px)}
+.record:hover img{transform:scale(1.055)}
+#label article{display:none;text-align:left;max-width:950px;margin:auto;padding-top:24px}
+#label article:target{display:block}
+#label:has(article:target) :is(h1,#artists){display:none}
+article>div{display:grid;grid-template-columns:42% 1fr;gap:5%;align-items:center;margin-top:22px}
+article img{width:100%;border-radius:16px}
+#label h2{font:bold clamp(34px,4vw,66px)/1 system-ui;margin:0}
+article h3{color:#7feaff;margin:20px 0 10px}
+article section a,#label nav a{display:inline-block;padding:11px 16px;border:1px solid #975de8;border-radius:40px;margin:4px;font-size:14px}
+article section a:hover,#label nav a:hover{background:#6225ab}
+#label nav{margin-top:34px}
+@media(max-width:850px){#artists{grid-template-columns:repeat(2,1fr)}.record{aspect-ratio:.86}.record:last-child{grid-column:span 2;aspect-ratio:1.75;padding:5%}.record strong{font-size:clamp(18px,4.7vw,32px)}article>div{display:block}article img{max-width:320px;margin-bottom:22px}#label em{display:block}}
+@media(prefers-reduced-motion:reduce){.record,.record img{transition:none}}
+</style></head>
+<body><div id="label">
+<a href="#artists"><img class="logoMark" src="/assets/stonant-logo-transparent.png" alt="Stonant Music Label"></a>
+<h1>Different voices. <em>One universe.</em></h1>
+<div id="artists"><a class="record" href="#zio-willy" style="--tone:#65beff"><img src="https://cdn2.suno.ai/image_86a4891e-580f-4524-8d2c-8cd68a6add46.jpeg?width=360" alt=""><strong>Zio Willy</strong><small>Explore artist　→</small></a>
+<a class="record" href="#vapore-aqueo" style="--tone:#ff9061"><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-9028165--B35C1726-0D99-4270-908AEF776423EAB5--0--1951064--1000393987.jpg?fm=jpg&q=75&w=800&s=29c3924ba84930161c14c2e570ba7cb5" alt=""><strong>Vapore Aqueo</strong><small>Explore artist　→</small></a>
+<a class="record" href="#kimimena" style="--tone:#ff51cc"><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-9028165--959CC015-60CD-44C2-969B72966846C863--mod-1759654196.jpg?fm=jpg&q=75&w=800&s=ebba494126c9b31d4c587d08a0de9564" alt=""><strong>Kimimena</strong><small>Explore artist　→</small></a>
+<a class="record" href="#katetere" style="--tone:#ac83ff"><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-9028165--96F144DC-7EAA-4249-AE70273D40F2ECA3--0--966947--GeminiGeneratedImagev5i9pmv5i9pmv5i9.jpg?fm=jpg&q=75&w=800&s=22a37d73aeb794b619d2f6463c4ba592" alt=""><strong>Katetere</strong><small>Explore artist　→</small></a>
+<a class="record" href="#ke-suerte" style="--tone:#42eddc"><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-9028165--4D49F09B-6673-4CE6-BB4762ECB5ABEE54--0--2586770--1000566706.jpg?fm=jpg&q=75&w=800&s=33e231cb334d32228753b06afaf0fe17" alt=""><strong>Ke Suerte</strong><small>Explore artist　→</small></a>
+</div>
+<article id="zio-willy"><a href="#artists">← All artists</a><div><img src="https://cdn2.suno.ai/image_86a4891e-580f-4524-8d2c-8cd68a6add46.jpeg?width=360" alt="Vorrei cantare con Vasco"><section><h2>Zio Willy</h2><h3>Vorrei cantare con Vasco</h3><a href="https://suno.com/album/fd9c969e-69aa-4059-b6de-9a6ad6204816" target="_blank" rel="noopener">Listen on Suno ↗</a></section></div></article>
+<article id="vapore-aqueo"><a href="#artists">← All artists</a><div><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-9028165--B35C1726-0D99-4270-908AEF776423EAB5--0--1951064--1000393987.jpg?fm=jpg&q=75&w=800&s=29c3924ba84930161c14c2e570ba7cb5" alt="Direzione Campobasso"><section><h2>Vapore Aqueo</h2><h3>Direzione Campobasso</h3><a href="https://distrokid.com/hyperfollow/vaporeaqueo/direzione-campobasso" target="_blank" rel="noopener">Listen on HyperFollow ↗</a><a href="https://open.spotify.com/album/3FdzpgUvWi0teAxlBjdW23" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/us/album/direzione-campobasso-single/1892692509" target="_blank" rel="noopener">Apple Music ↗</a><a href="https://www.deezer.com/album/959082091" target="_blank" rel="noopener">Deezer ↗</a><h3>More music</h3><a href="https://distrokid.com/hyperfollow/vaporeaqueo/canto-in-live" target="_blank" rel="noopener">Canto in Live ↗</a><a href="https://distrokid.com/hyperfollow/vaporeaqueo/sentimento-vintage" target="_blank" rel="noopener">Sentimento Vintage ↗</a></section></div></article>
+<article id="kimimena"><a href="#artists">← All artists</a><div><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-9028165--959CC015-60CD-44C2-969B72966846C863--mod-1759654196.jpg?fm=jpg&q=75&w=800&s=ebba494126c9b31d4c587d08a0de9564" alt="Neon Daydream"><section><h2>Kimimena</h2><h3>Neon Daydream</h3><a href="https://distrokid.com/hyperfollow/kimimena/neon-daydream" target="_blank" rel="noopener">Listen on HyperFollow ↗</a><a href="https://music.apple.com/us/album/neon-daydream-single/1844068455" target="_blank" rel="noopener">Apple Music ↗</a><a href="https://open.spotify.com/album/6bPCDegJkHSXZfk9jUF2Z1" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.youtube.com/watch?v=4lAJUF7SupA&list=OLAK5uy_krgcNNb17KklSLRMtMuLObVsnf1lQGksU" target="_blank" rel="noopener">YouTube Music ↗</a><a href="https://music.amazon.it/albums/B0FTQGVTPQ" target="_blank" rel="noopener">Amazon Music ↗</a><a href="https://www.deezer.com/album/831575401" target="_blank" rel="noopener">Deezer ↗</a><h3>More music</h3><a href="https://distrokid.com/hyperfollow/kimimena/toi-et-moi-2" target="_blank" rel="noopener">Toi et Moi ↗</a><a href="https://distrokid.com/hyperfollow/kimimena/main-rukunga-nahin" target="_blank" rel="noopener">Main Rukunga Nahin ↗</a></section></div></article>
+<article id="katetere"><a href="#artists">← All artists</a><div><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-9028165--96F144DC-7EAA-4249-AE70273D40F2ECA3--0--966947--GeminiGeneratedImagev5i9pmv5i9pmv5i9.jpg?fm=jpg&q=75&w=800&s=22a37d73aeb794b619d2f6463c4ba592" alt="Sulo cu te"><section><h2>Katetere</h2><h3>Sulo cu te</h3><a href="https://distrokid.com/hyperfollow/katetere/sulo-cu-te" target="_blank" rel="noopener">Listen on HyperFollow ↗</a><a href="https://open.spotify.com/album/3iqyTjbZjPeVz5mdGtkrAO" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/us/album/sulo-cu-te-single/6840086407" target="_blank" rel="noopener">Apple Music ↗</a></section></div></article>
+<article id="ke-suerte"><a href="#artists">← All artists</a><div><img src="https://distrokid.imgix.net/http%3A%2F%2Fgather.fandalism.com%2F3000x3000-9028165--4D49F09B-6673-4CE6-BB4762ECB5ABEE54--0--2586770--1000566706.jpg?fm=jpg&q=75&w=800&s=33e231cb334d32228753b06afaf0fe17" alt="No Name, No Shadow"><section><h2>Ke Suerte</h2><h3>No Name, No Shadow</h3><a href="https://distrokid.com/hyperfollow/kesuerte/no-name-no-shadow" target="_blank" rel="noopener">Listen on HyperFollow ↗</a><a href="https://open.spotify.com/album/7nBL2FmMdFa6WekIE6Trbk" target="_blank" rel="noopener">Spotify ↗</a><a href="https://music.apple.com/us/album/no-name-no-shadow-single/6843389282" target="_blank" rel="noopener">Apple Music ↗</a></section></div></article>
+
+<nav><a href="https://hyperfollow.com/stonant">HyperFollow ↗</a><a href="#contact">Contact ↓</a></nav></div>
 <section id="contact" aria-labelledby="contact-title">
   <div class="contact-heading">
     <div class="kicker">Connect with STONANT</div>
@@ -101,7 +126,7 @@ footer{width:min(1180px,calc(100% - 56px));margin:0 auto;padding:18px 0 26px;bor
     </div>
   </form>
 </section>
-<footer><span>© STONANT MUSIC LABEL</span><span>Music has no borders</span></footer>
+<footer><span>© 2026 STONANT MUSIC LABEL</span><span><a href="https://asterkarma.com">Powered by AsterKarma</a></span></footer>
 <script>
 (() => {
   const form = document.getElementById('contact-form');
