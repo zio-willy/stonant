@@ -126,7 +126,40 @@ article section a:hover,#label nav a:hover{background:#6225ab}
     </div>
   </form>
 </section>
-<footer><span>© 2026 STONANT MUSIC LABEL</span><span><a href="https://asterkarma.com">Powered by AsterKarma</a></span></footer>
+<footer><span>© 2026 STONANT MUSIC LABEL</span><span><a href="https://asterkarma.com">Powered by AsterKarma</a></span><button type="button" id="statsPrefs">Cookie settings</button></footer>
+<style>
+#statsPrefs,#statsBox button{cursor:pointer;background:#180f35;color:white;border:1px solid #b394ff;border-radius:20px;padding:8px 15px;font:inherit}
+#statsBox{position:fixed;z-index:9999;bottom:16px;left:16px;width:min(380px,calc(100vw - 32px));box-sizing:border-box;padding:18px;border:1px solid #8956d5;border-radius:16px;color:white;background:#100b24;font:14px/1.5 system-ui;box-shadow:0 6px 32px #0009}
+#statsBox p{margin:8px 0 14px}#statsBox a{color:#bdcbff;text-decoration:underline}
+</style>
+<aside id="statsBox" hidden aria-label="Analytics cookies"><strong>Analytics cookies</strong><p>With your permission, Google Analytics uses cookies to measure visits and interactions on STONANT. Change your choice anytime in Cookie settings. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses data</a></p><button type="button" value="no">Reject</button> <button type="button" value="yes">Accept</button></aside>
+<script>
+(()=>{
+const id='G-1JNW850TFZ',panel=document.getElementById('statsBox');
+const pref=()=>document.cookie.match(/(?:^|; )stonant_stats=(yes|no)(?:;|$)/)?.[1];
+let started=false;
+function start(){
+ if(started||pref()!=='yes')return;
+ started=true;
+ window.dataLayer=window.dataLayer||[];
+ function gtag(){window.dataLayer.push(arguments)}
+ gtag('js',new Date());
+ gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
+ const tag=document.createElement('script');
+ tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+id;document.head.appendChild(tag);
+}
+document.getElementById('statsPrefs').onclick=()=>{panel.hidden=false;panel.querySelector('button').focus()};
+for(const button of panel.querySelectorAll('button'))button.onclick=()=>{
+ document.cookie='stonant_stats='+button.value+'; Domain=stonant.com; Path=/; Max-Age=15552000; Secure; SameSite=Lax';
+ panel.hidden=true;
+ if(button.value==='yes')start();
+ else if(started){window['ga-disable-'+id]=true;
+ for(const name of ['_ga','_ga_'+id.slice(2)])document.cookie=name+'=; Domain=stonant.com; Path=/; Max-Age=0; Secure';
+ location.reload()}
+};
+panel.hidden=!!pref();start();
+})();
+</script>
 <script>
 (() => {
   const form = document.getElementById('contact-form');
